@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diseño del dungeon: clases, estados y progresión</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#282828;--panel:#3a2c25;--ink:#f6ede2;--mute:#d6c8b8;--line:#120d0a;--fire:#ff9a5c;--ice:#7fd3f5;--poison:#a6e070;--dark:#c9b3ff;--wind:#8ff0d6;--blood:#ff7d85;--gold:#f0c65c;--floor:url(data:image/png;base64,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);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#d9cfc3;--panel:#f1e8dc;--ink:#2a1d15;--mute:#5b4a3d;--line:#120d0a;--floor:none;--fire:#bf4f17;--ice:#1c7ea6;--poison:#4d7f1e;--dark:#6c4fb0;--wind:#1b8570;--blood:#b02a35;--gold:#8f6d12;color-scheme:light}}
+:root[data-theme="light"]{--bg:#d9cfc3;--panel:#f1e8dc;--ink:#2a1d15;--mute:#5b4a3d;--line:#120d0a;--floor:none;--fire:#bf4f17;--ice:#1c7ea6;--poison:#4d7f1e;--dark:#6c4fb0;--wind:#1b8570;--blood:#b02a35;--gold:#8f6d12;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;background-color:var(--bg);background-image:var(--floor);background-size:960px 640px;image-rendering:pixelated;color:var(--ink);font:400 19px/1.55 "Patrick Hand","Comic Sans MS",cursive,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:22px 20px 22px;text-align:center;color:#f2eeff;border-bottom:4px solid #120d0a;background:#4a2f20 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA0CAIAAACCWqQvAAAD1klEQVR42u1cvW7bMBAWBcKxDbhuOnYo0LFLx87d+gR9hL54HiCJYsCiPcQdiB5Y/pz5T4riTY6giBS/j3ffHSmSPz+/Dd1y2TRf4Pdx98D/PO4e0rVI+6DnNAnLpNByG0/s2se9YRsP200fhZYB9g4hdUa4ynuY35YXg6f5Ygpd0nXkTpUHGcJhB9hHp/jd2SqcQQCvWY4hziDkgUhAidUcdUJ3JESCeQ0aTQJDyl9tsNfCiSTBWjHhBzlxKnRwdFcovKPPYEvRGt6ocwzuaVUGPRGxwuUG8Mt57gBXJSRj5sHcP5/YtRe/lqSiOVov5/lxv4Npik9i0z3wBEt/LhEFb1drYotqW3GLHuA2tY+tNu8iv75/Xig3AV0tjdpzM37BkX75dKzzfQAh7l1cX68xreDNV1o/YbuyC+HrOHRrW2Rldi+uTATpXmQS83YXXbyj6RBVh8YplkiiOm4RDRij7Q/0nN8DjQLbEC+agosh705q2JN1Ylc8R1LTIXVWiazyGwvtfJVGNnqx1tSoR5CGh4ijUQZgHNHjbqvkoMxDSKeQr6X8szdraVlQVSxrS3sqibjeqQTNQH8JV3tQu/3vxnxWtKgfZk7Ui4JrKSFdSrSrUkNcjJd0HzIy8ZcLxT5xdGNN2ZB0a0HVDPHVxGqPiDrQXRKA6rDQRL0chuHpeYqI7pqLWcBsDqFpKLTXabrecLvdbvdzNUJKuWg8KWrAKJ9n6eyN3V+z+7AtsNb2emaEEFW2vJ7Zx/02XaPw27IVKbt1TcSXtFwYlwdv7KJ9IGdkCs5puY43hE8P7f9y3oDD8yx0PD1PIeuM2vSpmyXFbZxigUIHLhdLcQXfNeCUGYq7YqBL6i4Xe310er8exo3q5BHHo07rOzP47rtZgmSq6Tul+SMhlSsgbV3TtPSCb0SBorqa+0qxXHTOqoBwc9GJtgcH1nf+FVIe1Ovr+USlLhcd0Sw/RFutjVFGs1u9APdNzo0D3Pez9RjcLb4kHOo8ZWcNa3Y5JSHHWEK9JMDvFisH6VLMJrklIgpgR4TZYbHhcb+bZjaaV360m9PUTWXIdkbE4tY1nbgSa1/cfUFECJ9FTnUhvGPk94+vg7nCLhbACCHTzEptuJlmNlisLudJ5Iqc5WOaWrhbpbyyZVq6kq7XkAfXULGyPLPBxAzX3oYUEJekouFMjNo4Z8+A/L1t+RilVrV3z4N9Aqd0jk5VPQ/JIGiTLBaDlj1s9k1kDvwh2WmbM1gc+hQwJIIWeBlxWXYx3wev4fAXAFVCd7TYdbp4gA/bTcE6WlkLKfL0L/wbt7+CYk/GK2mi+gAAAABJRU5ErkJggg==) 0 0/320px 104px;image-rendering:pixelated}
+h1{display:flex;align-items:center;justify-content:center;gap:12px;font:400 clamp(34px,7vw,58px)/1.05 "Caveat Brush","Comic Sans MS",cursive;margin:0 auto 8px;max-width:880px;text-shadow:3px 3px 0 #120d0a}
+h1::before,h1::after{content:"";flex:none;width:48px;height:48px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAQCAYAAABQrvyxAAAA50lEQVR42mNgGAX4wf9+hv8DqZ8iA/73M/z//57hP7lmUKqfIgPget9TYAaSflxqmPCGfAKUk0BBTAj8p0rMk2w/3Pf//xMMBZz6kQE5+omwHyMGJERU/3c6Gf5HCT0o3elk+F9CRBWvQ1D0owGS9ZNqP0yzhIjqf2whiCw/WPTjzAOSqqoMDB8YIZwPjBA+CYBe+rF6oFCPB26IpKgaXDNMnBAYUP2waNqd7IBSDO5OdvhPShqml35GXIYU6vEwGCnyw8XO3f/I0H/pC8OLN7cZiQkEeulnxGcIuhgxlg8W/aNgFBAJADTZUkZJs6UpAAAAAElFTkSuQmCC) 0 0/144px 48px;image-rendering:pixelated;animation:fl .6s steps(3) infinite}
+@keyframes fl{to{background-position:-144px 0}}
+@media (prefers-reduced-motion:reduce){h1::before,h1::after{animation:none}}
+.lead{color:#d3cff0;margin:0 auto;max-width:60ch;text-shadow:2px 2px 0 #181425}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--panel);z-index:5;border-bottom:4px solid var(--line);margin-top:0}
+nav div{max-width:920px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{color:var(--mute);text-decoration:none;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent;font-size:16px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:24px 20px 60px}
+section{display:none}
+section.on{display:block}
+h2{display:flex;align-items:center;gap:10px;font:400 36px/1.1 "Caveat Brush","Comic Sans MS",cursive;margin:0 0 8px;text-shadow:2px 2px 0 var(--line)}
+h2::before{content:"";flex:none;width:32px;height:32px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcUlEQVR42mNgGPKAEZeEhIjqf2T+ize3GYk2QEJE9f/zc2koYpJGs7AawoRV8+rbGIY+X30bw1UYLkDRfAFNpQHUJaGqKC5hwRoAFxAa8Iph8wKpgInq0QgPByxhgO5/Bnxp4P9+BhSMLQaokpCGAQAAzOU2HiyxSkgAAAAASUVORK5CYII=) center/32px 32px no-repeat;image-rendering:pixelated}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.row{display:grid;grid-template-columns:1fr;gap:16px}
+.cl{border:3px solid var(--line);border-left:8px solid var(--c);box-shadow:4px 4px 0 var(--line);padding:12px 16px;background:var(--panel)}
+.cl h3{margin:0 0 2px;font-size:20px}
+.cl .t{color:var(--c);font-weight:600;margin:0 0 6px;font-size:15px}
+.cl dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:2px 12px;font-size:16px}
+.cl dt{color:var(--mute)}.cl dd{margin:0}
+.nuevo{font-size:13px;border:1px solid var(--gold);color:var(--gold);padding:0 6px;margin-left:8px;border-radius:3px;vertical-align:middle}
+.scroll{overflow-x:auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;margin:0 0 14px;border-left:4px solid var(--c,var(--gold))}
+.tag{display:inline-block;padding:0 8px;border-radius:3px;color:#111;font-weight:600;font-size:14px}
+ul{padding-left:0;margin:0 0 12px}
+li{list-style:none;margin-bottom:6px;padding-left:28px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR42mNgGGjAiE1QQkT1PzbxF29uMxI0QEJE9f/zc2kIgbulcKZkqCqGIUwYmqtv43Tu8+rbGK5jwapybSmDZKsqlKMK14wNMGEVNSBSDGcYrMZuG7YwwBsLMGfDvIMtFpjwBRiDAcTp+AIWpwGIQESwsaUP/C5AYuMKFyaaJmWYrZKhqjiTMyMuk9H9iy0GqAIA9Rs/b9XyF3IAAAAASUVORK5CYII=) no-repeat 0 4px/20px 20px;image-rendering:pixelated}
+footer{max-width:920px;margin:0 auto;padding:0 20px 76px;color:var(--mute);font-size:16px}
+.bio{border:3px solid var(--line);border-left:8px solid var(--c);box-shadow:4px 4px 0 var(--line);padding:8px 16px;background:var(--panel)}
+.bio h3{margin:0}
+.bio p{margin:2px 0;font-size:16px}
+.bio .m{color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ctl input,.ctl select{font:inherit;padding:6px 10px;border:3px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}.ctl input{flex:1 1 200px}
+button.th{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:6px;font:inherit;font-size:15px;cursor:pointer;z-index:6}
+</style>
+</head>
+<body>
+<header>
+<h1>Dungeon roguelike: documento de diseño</h1>
+<p class="lead">Clases, estados alterados, progresión, enemigos y los puntos del diseño que se pueden explotar. Cada color es un elemento y se mantiene en toda la página.</p>
+</header>
+<nav><div id="nav"></div></nav>
+<main id="main"></main>
+<footer>Antorcha, moneda y llave: Pixel Art Dungeon Tileset de Mike Reñevo (mwaayk), en itch.io. Pisos de las salas Tienda y Arcade: The Binding of Isaac: Rebirth (Edmund McMillen y Nicalis), extraídos por teh_supar_hackr. Solo uso privado; no compartir ni publicar este archivo.</footer>
+<button class="th" id="theme" type="button">Cambiar tema</button>
+
+<script>
+const V = [
+["clases","Clases"],["estados","Estados y fórmulas"],["dungeon","Dungeon"],["enemigos","Enemigos y jefes"],["items","Items"],["catalogo","Catálogo"],["banco","Banco de items"],["sinergias","Sinergias"],["meta","Progresión meta"],["balance","Balance"],["fallos","Explotables"],["copyright","Copyright"]
+];
+const C = [
+["Hechicero Oscuro","Oscuro · mágico","--dark","Daño alto, vida baja, energía alta","Drenar: 10% del daño se convierte en curación","Orbe de vacío que atrae y daña","Sangrado",0],
+["Danzante del Viento","Viento · físico","--wind","Velocidad muy alta, daño y vida medios","Ráfaga: cada 5 golpes lanza un tajo que atraviesa","Dash que empuja enemigos","Ninguno (daño directo)",0],
+["Piromante","Fuego · mágico","--fire","Daño alto, alcance medio, vida baja","Brasas: la quemadura se propaga","Ola de fuego en cono","Quemadura",0],
+["Cazador de Escarcha","Hielo · físico a distancia","--ice","Alcance alto, cadencia y daño medios","Frío: cada disparo ralentiza; a 5 stacks congela","Trampa de hielo","Congelación",0],
+["Alquimista de la Peste","Veneno · mágico","--poison","Daño directo bajo, mucho DoT","Contagio: el veneno salta al morir (1 salto)","Nube tóxica persistente","Veneno",0],
+["Invocador","Neutral · mágico","--dark","Vida media, energía alta","Pacto: empiezas cada sala con 1 espectro","Convocar 3 espectros durante 8 s","Ninguno",1],
+["Paladín de Luz","Sagrado · físico","--gold","Vida y armadura altas, velocidad baja","Consagrar: curación ligera al limpiar una sala","Escudo de luz temporal","Debilitado",1],
+["Cazador de Sangre","Físico · cuerpo a cuerpo","--blood","Velocidad alta, vida media","Sed: gana velocidad al matar enemigos sangrando","Tajo en arco que aplica sangrado","Sangrado",1],
+["Tormenta","Rayo · mágico","--ice","Cadencia alta, vida baja","Cadena: 20% del daño salta a un enemigo cercano","Descarga en área que aturde","Aturdimiento",1],
+["Nigromante","Oscuro · mágico","--dark","Daño medio, energía media","Alzar: 15% de que un enemigo muerto reviva de tu lado","Cementerio: zona que marca enemigos","Sangrado",1]
+];
+const B = [
+["Catacumbas","--dark","Huesos y criptas","Los no-muertos resucitan una vez","Inmunes a sangrado"],
+["Pantano tóxico","--poison","Niebla y charcos","Los charcos curan o dañan según quién pisa","Veneno"],
+["Forja infernal","--fire","Lava y engranajes","Suelo de lava intermitente","Quemadura"],
+["Cumbre helada","--ice","Nieve y cuevas","Suelo resbaladizo","Congelación"],
+["Torre del vacío","--wind","Gravedad inestable","Enemigos que se teletransportan","Mezcla de todos"]
+];
+const E = [
+["Catacumbas","Esqueleto caminante (persigue), Arquero de hueso (dispara), Nigromante (revive aliados)","Caballero maldito","Rey Osario: F1 invoca huesos, F2 empuña espada, F3 se desarma y corre"],
+["Pantano tóxico","Sapo venenoso (salta), Espora (explota al morir), Bruja de ciénaga (deja nubes)","Hongo gigante","Madre Ciénaga: F1 charcos, F2 invoca sapos, F3 inunda la sala"],
+["Forja infernal","Diablillo (huye y dispara), Gólem de magma (lento, tanque), Fundidor (deja charcos)","Herrero demonio","Señor de la Forja: F1 martillazos, F2 lava ascendente, F3 se funde y explota"],
+["Cumbre helada","Lobo de hielo (rápido), Yeti (embiste), Espectro gélido (atraviesa paredes)","Gólem de escarcha","Reina Escarcha: F1 proyectiles, F2 congela el suelo, F3 tormenta"],
+["Torre del vacío","Sombra (se teletransporta), Ojo flotante (láser), Devorador (absorbe proyectiles)","Doble oscuro (copia tu clase)","Devorador de Almas: usa ataques de los cuatro jefes anteriores"]
+];
+const F = [
+["Sangrado con % de vida actual","El tick cae cuando el enemigo está casi muerto y es enorme contra jefes.","Usa % de vida máxima con tope, o un mínimo fijo: <code>max(2% × VidaActual, 3)</code>."],
+["Quemadura que se propaga siempre","En salas llenas se refresca entre enemigos y nunca se apaga.","La propagación no refresca a quien ya arde y cada salto recorta 20% la duración."],
+["Contagio (veneno al morir)","Cadenas infinitas en grupos densos.","Máximo 1 salto por enemigo y el veneno heredado trae la mitad de stacks."],
+["Drenar + robo de vida","Las curaciones se suman y vuelven inmortal al jugador.","Tope global: 5% de vida máxima por segundo."],
+["Congelación a 5 stacks","Contra jefes es un stun permanente.","Jefes inmunes a congelar: reciben Debilitado 3 s con enfriamiento de 15 s."],
+["Multiplicadores sin límite","Escalado exponencial al apilar items.","Mismo grupo se suma; grupos distintos se multiplican, máximo 3 grupos."],
+["Armadura vs estados","Veneno y sangrado la ignoran: la armadura casi no sirve.","El sangrado sí es reducido 50% por armadura; el veneno sigue ignorándola."],
+["Probabilidad de estado hasta 0.95","Con cadencia alta el estado está siempre activo.","Enfriamiento interno en estados fuertes."],
+["Datos sin definir","No se puede balancear sin ellos.","Define regeneración de energía, vida vacía (corazones) y curva de vida enemiga."]
+];
+const nav=document.getElementById("nav"), main=document.getElementById("main");
+nav.innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join("");
+
+const S={};
+S.clases=`<h2>Clases de jugador</h2><p>Diez clases en total: las cinco originales y cinco nuevas. Al nivel 5 de la partida cada clase elige una de dos ramas (por ejemplo Fuego: <em>Brasa</em> con más DoT, o <em>Explosión</em> con más daño directo).</p>
+<div class="row">${C.map(c=>`<div class="cl" style="--c:var(${c[2]})"><h3>${c[0]}${c[7]?'<span class="nuevo">nueva</span>':''}</h3><p class="t">${c[1]}</p><dl><dt>Stats</dt><dd>${c[3]}</dd><dt>Pasiva</dt><dd>${c[4]}</dd><dt>Especial</dt><dd>${c[5]}</dd><dt>Estado afín</dt><dd>${c[6]}</dd></dl></div>`).join("")}</div>
+<h3>Atributos comunes del jugador</h3><p>Vida, daño, velocidad, energía, suerte, alcance, cadencia, monedas y llaves. Cada clase define los valores base de esa lista.</p>`;
+
+S.estados=`<h2>Estados y fórmulas</h2><p>Todo el daño pasa por la fórmula base. Los tres estados tienen una personalidad distinta para que no se sientan iguales.</p>
+<pre>Daño = (Base + Planos) × Multiplicadores × Crítico × (1 − Reducción)
+Reducción = Armadura / (Armadura + 100)</pre>
+<h3><span class="tag" style="background:var(--poison)">Veneno</span> acumulativo</h3>
+<pre style="--c:var(--poison)">Tick = Stacks × (0.5 + 0.15 × DañoJugador)   // cada 1 s
++1 stack por impacto, refresca duración (5 s), máx. 10 stacks
+Ignora armadura</pre>
+<h3><span class="tag" style="background:var(--fire)">Quemadura</span> alto daño, se propaga</h3>
+<pre style="--c:var(--fire)">Tick = DañoJugador × 0.30 × MultFuego         // cada 0.5 s
+Reaplicar solo refresca; no suma intensidad
+Propagación: no refresca al ya quemado, -20% duración por salto</pre>
+<h3><span class="tag" style="background:var(--blood)">Sangrado</span> escala con la vida</h3>
+<pre style="--c:var(--blood)">Tick = min(max(2% × VidaActual, 3), TopeSangrado)
+Si el enemigo se mueve: Tick × 1.5
+Armadura reduce 50% de este daño</pre>
+<h3>Aplicación, resistencias y curación</h3>
+<pre>Prob = clamp(ProbBase + Suerte × 0.01 + BonoItems, 0, 0.95)
+DañoDoT_final = Tick × (1 − ResistTipo)
+Curación total ≤ 5% de vida máxima por segundo</pre>
+<p>Jefes: 50% de resistencia a DoT porcentuales e inmunidad a congelación; acumulan <strong>Debilitado</strong> al recibir varios estados distintos.</p>
+<h3>Combos</h3>
+<div class="scroll"><table><tr><th>Combo</th><th>Efecto</th></tr>
+<tr><td>Veneno + fuego</td><td>Explosión tóxica: consume los stacks y hace <code>Stacks × 3</code> en área</td></tr>
+<tr><td>Sangrado + fuego</td><td>Cauterizar: quita el sangrado y hace daño igual a 3 ticks</td></tr>
+<tr><td>Sangrado + veneno</td><td>La duración del veneno se multiplica × 1.5</td></tr>
+<tr><td>Los tres estados</td><td>Putrefacción: el enemigo recibe +25% de daño de todas las fuentes</td></tr>
+<tr><td>Hielo + fuego</td><td>Rompe el hielo: daño instantáneo y quita la congelación</td></tr></table></div>`;
+
+S.dungeon=`<h2>Estructura del dungeon</h2><p>Una partida son 5 biomas. Cada uno tiene 4 salas normales, 1 sala élite y 1 jefe.</p>
+<div class="row">${B.map(b=>`<div class="bio" style="--c:var(${b[1]})"><h3>${b[0]}</h3><p class="m">${b[2]}</p><p>${b[3]}. Estado dominante: ${b[4]}.</p></div>`).join("")}</div>
+<h3>Mejora durante la partida</h3>
+<ul><li><strong>Nivel de partida:</strong> la XP por matar sube de nivel y eliges 1 de 3 mejoras (stat, pasiva o habilidad).</li>
+<li><strong>Escalado del dungeon:</strong> vida enemiga × <code>1.5</code> por bioma y +4% por sala dentro del bioma (detalle en la pestaña Balance). Un 1.15 por sala se dispararía a ×66 en 30 salas.</li>
+<li><strong>Presión:</strong> un contador sube con el tiempo y genera élites más fuertes con mejor botín. Evita quedarse farmeando.</li>
+<li><strong>Dos monedas:</strong> la de partida se pierde al morir; la meta es permanente y desbloquea clases e items.</li></ul>
+<h3>Tipos de sala</h3>
+<p>Combate, élite, tesoro (item garantizado), tienda, secreta, reto (oleadas con recompensa), descanso (curas a cambio de presión) y altar (sacrificas vida por poder).</p>`;
+
+S.enemigos=`<h2>Enemigos y jefes</h2><p>Tres enemigos comunes, un élite y un jefe con fases por bioma. Patrones nuevos: embestir, invocar, teletransportar, explotar al morir y escudo frontal (obliga a flanquear).</p>
+<div class="scroll"><table><tr><th>Bioma</th><th>Enemigos comunes</th><th>Élite</th><th>Jefe</th></tr>${E.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join("")}</table></div>
+<h3>Datos de cada enemigo</h3><p>Vida, daño, velocidad, patrón de comportamiento y tabla de drops. El jefe suma fases por % de vida, lista de ataques y recompensa garantizada.</p>`;
+
+S.items=`<h2>Items por rareza</h2>
+<div class="scroll"><table><tr><th>Rareza</th><th>Qué hacen</th></tr>
+<tr><td>T0</td><td>Estadísticas planas (+1 daño, +10% velocidad)</td></tr>
+<tr><td>T1</td><td>Pasivas simples: disparos que rebotan o atraviesan, regeneración lenta</td></tr>
+<tr><td>T2</td><td>Pasivas con condición: daño extra a enemigos con 3 estados, crítico</td></tr>
+<tr><td>T3</td><td>Cambian el estilo de juego: los disparos orbitan a tu alrededor</td></tr></table></div>
+<h3>Tipos</h3><p>Pasivo, activo (con recarga) y consumible. Tres items del mismo elemento activan un bono de set.</p>
+<h3>Habilidades especiales (gastan energía)</h3><p>Dash con invulnerabilidad, explosión en área, escudo temporal, disparo cargado y congelar enemigos.</p>
+<h3>Orden de desarrollo recomendado</h3>
+<ul><li>Entidades y stats</li><li>Daño y estados con los arreglos de la pestaña Explotables</li><li>Una clase, un bioma y un jefe jugables</li><li>Items y progresión</li><li>El resto del contenido</li></ul>`;
+
+S.fallos=`<h2>Incongruencias y explotables</h2><p>Nueve puntos del diseño actual que se rompen en juego y cómo cerrarlos.</p>
+<div class="scroll"><table><tr><th>Punto</th><th>Problema</th><th>Arreglo</th></tr>${F.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join("")}</table></div>`;
+
+S.catalogo=`<h2>Catálogo de items</h2><p>Primera tanda de 17 items con números de partida. Los valores son punto de arranque para probar, no definitivos.</p>
+<div class="scroll"><table><tr><th>Item</th><th>Rareza</th><th>Efecto</th></tr>
+<tr><td>Anillo de hierro</td><td>T0</td><td>+1 daño plano</td></tr>
+<tr><td>Botas ligeras</td><td>T0</td><td>+10% velocidad</td></tr>
+<tr><td>Frasco de aceite</td><td>T0</td><td>+0.5 alcance</td></tr>
+<tr><td>Corazón de piedra</td><td>T0</td><td>+1 corazón máximo</td></tr>
+<tr><td>Moneda de la suerte</td><td>T0</td><td>+3 suerte</td></tr>
+<tr><td>Colmillo envenenado</td><td>T1</td><td>10% de aplicar veneno al impactar</td></tr>
+<tr><td>Pedernal</td><td>T1</td><td>10% de aplicar quemadura</td></tr>
+<tr><td>Hoja dentada</td><td>T1</td><td>10% de aplicar sangrado</td></tr>
+<tr><td>Pluma de rebote</td><td>T1</td><td>Los disparos rebotan 1 vez en paredes</td></tr>
+<tr><td>Cristal frío</td><td>T1</td><td>Ralentiza 15% al impactar</td></tr>
+<tr><td>Lente del verdugo</td><td>T2</td><td>+25% de daño contra enemigos con 3 estados</td></tr>
+<tr><td>Cadena de rayo</td><td>T2</td><td>20% del daño salta a un enemigo cercano</td></tr>
+<tr><td>Escudo de espinas</td><td>T2</td><td>Refleja 30% del daño por contacto</td></tr>
+<tr><td>Brasa viva</td><td>T2</td><td>Los enemigos quemados sueltan más monedas</td></tr>
+<tr><td>Corona del vacío</td><td>T3</td><td>Tres disparos orbitan a tu alrededor con 50% de tu daño</td></tr>
+<tr><td>Reloj roto</td><td>T3</td><td>Reviven una vez con 50% de vida y el reloj se rompe</td></tr>
+<tr><td>Cáliz de plaga</td><td>T3</td><td>El veneno llega a 20 stacks, pero cada tick hace 30% menos</td></tr></table></div>
+<h3>Pool y drops</h3><p>Cada item tiene un peso de aparición según rareza (por ejemplo T0 = 60, T1 = 25, T2 = 12, T3 = 3). Un item ya obtenido sale de la bolsa de esa partida para evitar duplicados. La suerte sube el peso de T2 y T3, nunca el de T0.</p>`;
+
+S.sinergias=`<h2>Sinergias</h2><p>Las combinaciones son lo que vuelve distinta cada partida. Regla de seguridad: máximo 2 reacciones por impacto, para que no haya cadenas infinitas.</p>
+<h3>Combinaciones de items</h3>
+<div class="scroll"><table><tr><th>Items</th><th>Resultado</th></tr>
+<tr><td>Pluma de rebote + Colmillo envenenado</td><td>Cada rebote aplica 1 stack de veneno extra (hasta 3 rebotes)</td></tr>
+<tr><td>Hoja dentada + Corona del vacío</td><td>Los orbitales aplican sangrado, un golpe cada 0.5 s</td></tr>
+<tr><td>Pedernal + Cristal frío</td><td>Choque térmico: el hielo se rompe y hace 5 ticks de quemadura</td></tr>
+<tr><td>Cadena de rayo + Colmillo envenenado</td><td>La cadena transmite 1 stack de veneno</td></tr>
+<tr><td>Escudo de espinas + Hoja dentada</td><td>Quien te golpea cuerpo a cuerpo recibe sangrado</td></tr>
+<tr><td>Lente del verdugo + los tres estados</td><td>Putrefacción dura 3 s más</td></tr></table></div>
+<h3>Reacciones entre elementos</h3>
+<div class="scroll"><table><tr><th>Reacción</th><th>Efecto</th></tr>
+<tr><td>Viento + veneno</td><td>La nube se dispersa: radio × 1.5, daño × 0.7</td></tr>
+<tr><td>Viento + fuego</td><td>Incendio: la propagación llega al doble de distancia</td></tr>
+<tr><td>Rayo + congelado</td><td>Daño × 1.5 y se rompe el hielo</td></tr>
+<tr><td>Sagrado + oscuro</td><td>Se anulan entre sí: sin bono de ninguno</td></tr>
+<tr><td>Sagrado contra no-muertos</td><td>Daño × 1.5</td></tr></table></div>
+<h3>Sets de elemento</h3>
+<ul><li>2 items del mismo elemento: +10% de daño de ese elemento.</li><li>3 items: se activa la pasiva del set.</li><li>4 items: el especial de la clase se transforma (por ejemplo la ola de fuego deja el suelo ardiendo).</li></ul>`;
+
+S.meta=`<h2>Progresión meta</h2><p>Lo que se conserva al morir. La partida es permadeath: se pierde la moneda de partida y todo lo recogido, pero la moneda meta queda.</p>
+<h3>Moneda meta</h3><ul><li>10 por bioma superado y 50 por jefe vencido.</li><li>Bono por logros y por retos diarios.</li></ul>
+<h3>Qué se desbloquea</h3><ul><li><strong>Clases:</strong> el Invocador al vencer al primer jefe; el Paladín al ganar con 3 clases distintas.</li><li><strong>Items:</strong> cada 100 de moneda meta añade un item nuevo al pool.</li><li><strong>Mejoras permanentes pequeñas:</strong> +1% de vida máxima por nivel, 10 niveles, con costo creciente.</li></ul>
+<h3>Logros de ejemplo</h3><ul><li>Aplica los 3 estados a un jefe.</li><li>Gana con el Piromante sin recibir daño en un bioma.</li><li>Termina una partida sin usar el especial.</li></ul>
+<h3>Modos</h3><ul><li><strong>Diario:</strong> misma semilla para todos y ranking.</li><li><strong>Maldito:</strong> +25% de vida enemiga y +50% de moneda meta.</li><li><strong>Semilla manual:</strong> repetir una partida exacta; muy útil para depurar el balance.</li></ul>`;
+
+S.balance=`<h2>Balance</h2><p>Meta de tiempo para matar: enemigo común 3 s, élite 12 s, jefe 75 s. De ahí salen las vidas y el DPS mínimo que debe tener el jugador en cada bioma.</p>
+<pre>VidaComún(bioma) = 20 × 1.5^(bioma − 1)     // +4% por sala dentro del bioma
+Élite = VidaComún × 4      Jefe = VidaComún × 25
+DPS = Daño × Cadencia × (1 + ProbCrit × (MultCrit − 1))
+DPS mínimo = VidaComún / 3</pre>
+<div class="scroll"><table><tr><th>Bioma</th><th>Vida común</th><th>Élite</th><th>Jefe</th><th>DPS mínimo</th></tr>
+<tr><td>1</td><td>20</td><td>80</td><td>500</td><td>6.7</td></tr>
+<tr><td>2</td><td>30</td><td>120</td><td>750</td><td>10</td></tr>
+<tr><td>3</td><td>45</td><td>180</td><td>1125</td><td>15</td></tr>
+<tr><td>4</td><td>68</td><td>270</td><td>1690</td><td>22.5</td></tr>
+<tr><td>5</td><td>101</td><td>405</td><td>2530</td><td>33.8</td></tr></table></div>
+<p>Arranque del jugador: 3.5 de daño × 2 disparos por segundo = 7 de DPS, justo sobre el mínimo del bioma 1. Después el DPS debe crecer ~1.5× por bioma: items planos al inicio y multiplicadores en T2 y T3.</p>
+<h3>Valores propuestos para lo que faltaba definir</h3>
+<ul><li><strong>Vida:</strong> en medios corazones; empiezas con 3 corazones y la vida vacía no se regenera sola.</li><li><strong>Energía:</strong> máximo 100, regenera 2 por segundo, +2 por golpe; el especial cuesta 50.</li><li><strong>Daño enemigo por contacto:</strong> 1 corazón en biomas 1 y 2, 2 corazones en biomas 3 a 5.</li><li><strong>Tope del sangrado:</strong> 1% de la vida máxima del jefe por tick.</li></ul>`;
+
+S.copyright=`<h2>Copyright y créditos</h2><p>Este documento es un diseño personal de uso privado, sin fines comerciales y sin distribución. El estilo visual está inspirado en The Binding of Isaac; el juego, su nombre y su arte pertenecen a sus titulares.</p>
+<div class="scroll"><table><tr><th>Elemento</th><th>Origen</th><th>Licencia o nota</th></tr>
+<tr><td>Pared, antorcha, moneda y llave</td><td>Pixel Art Dungeon Tileset, Mike Reñevo (mwaayk), itch.io</td><td>Uso comercial y no comercial, se puede modificar. No se puede redistribuir ni revender el pack. Se agradece el crédito.</td></tr>
+<tr><td>Fuentes Caveat Brush y Patrick Hand</td><td>Google Fonts</td><td>Licencia abierta (SIL OFL), según Google Fonts.</td></tr>
+<tr><td>Nombre, mecánicas y arte de The Binding of Isaac</td><td>Edmund McMillen y Nicalis</td><td>Obra y marca protegidas. Solo se usan como inspiración.</td></tr>
+<tr><td>Sprites de Spriters Resource, si se añaden</td><td>Extraídos de Rebirth; propiedad de sus titulares</td><td>Solo uso privado dentro de este documento.</td></tr></table></div>
+<h3>Reglas de uso</h3>
+<ul><li>Mientras el documento tenga arte ajeno, no compartas su enlace ni lo exportes.</li><li>Si el juego se publica, se regala o se vende, reemplaza antes todo el arte de terceros por arte propio o con licencia clara.</li><li>Las clases, enemigos, items y fórmulas de este documento son diseño propio; evita copiar nombres de personajes o items de Isaac.</li></ul>`;
+
+S.banco=`<h2>Banco de items</h2><p>250 items inspirados en las mecánicas de los roguelikes de disparos, con nombre y efectos propios. Rareza T0 a T3; tipo pasivo, activo (con recarga) o consumible. Busca por nombre o efecto, o filtra por rareza y etiqueta.</p>
+<div class="ctl"><input id="bq" type="search" placeholder="Buscar item o efecto" aria-label="Buscar"><select id="bt" aria-label="Rareza"><option value="">Todas las rarezas</option><option>T0</option><option>T1</option><option>T2</option><option>T3</option></select><select id="bg" aria-label="Etiqueta"></select></div>
+<p id="bn"></p><div id="bo"></div>`;
+const BI=`Dedal de latón|T0|P|Daño|+0.5 de daño plano
+Cinta roja|T0|P|Velocidad|+5% de velocidad
+Piedra pulida|T0|P|Alcance|+0.3 de alcance
+Trébol seco|T0|P|Suerte|+1 de suerte
+Bolsa de cuero|T0|P|Oro|+10% de monedas al recogerlas
+Llavero oxidado|T0|P|Oro|Empiezas cada bioma con 1 llave
+Vela corta|T0|P|Energía|+10 de energía máxima
+Hueso de pollo|T0|P|Salud|Medio corazón cada 3 salas limpias
+Diente de leche|T0|P|Daño|+10% de daño a enemigos bajo 20% de vida
+Botón de cobre|T0|P|Disparo|+5% de cadencia
+Pañuelo viejo|T0|P|Defensa|-5% de daño recibido
+Canica azul|T0|P|Disparo|+5% de velocidad de proyectil
+Lazo de hilo|T0|P|Utilidad|Atrae objetos del suelo desde 1 tile
+Pluma gris|T0|P|Velocidad|Dash con +10% de distancia
+Dado de hueso|T0|P|Suerte|Un reroll gratis en la primera tienda
+Cuenta de ámbar|T0|P|Fuego|+3% de probabilidad de quemadura
+Cuenta de jade|T0|P|Veneno|+3% de probabilidad de veneno
+Cuenta de rubí|T0|P|Sangre|+3% de probabilidad de sangrado
+Cuenta de zafiro|T0|P|Hielo|+3% de probabilidad de ralentizar
+Moneda doble|T0|P|Oro|10% de que una moneda valga el doble
+Mecha corta|T0|P|Explosivo|Empiezas con 1 bomba más
+Cerilla|T0|P|Fuego|Tus disparos encienden antorchas y barriles
+Botella vacía|T0|P|Utilidad|Espacio para 1 consumible extra
+Bellota|T0|P|Salud|+0.5 corazón máximo
+Espejo roto|T0|P|Defensa|7% de bloquear un proyectil
+Anzuelo|T0|P|Utilidad|Ves el contenido de los cofres cerrados
+Linterna sorda|T0|P|Utilidad|Muestra las salas adyacentes
+Calcetín de lana|T0|P|Defensa|No resbalas en suelo helado
+Bota de goma|T0|P|Defensa|-20% de daño de charcos
+Carrete|T0|P|Disparo|Los disparos giran un poco hacia los enemigos
+Hoja de laurel|T0|P|Salud|Las curaciones consumibles curan +25%
+Colgante de plomo|T0|P|Defensa|+1 de armadura
+Péndulo|T0|P|Suerte|+2 de suerte en salas del tesoro
+Rueda de cobre|T0|P|Disparo|+5% de alcance mientras estás quieto
+Sello de cera|T0|P|Utilidad|Los cofres tienen 5% más de probabilidad de dar T1 o mejor
+Mapa arrugado|T0|P|Utilidad|Marca el camino hasta el jefe
+Pata de conejo vieja|T0|P|Suerte|+1 de suerte por cada 20 monedas (máx. +3)
+Cuerno astillado|T0|P|Daño|+3% de daño a jefes
+Guante de trapo|T0|P|Utilidad|Puedes empujar piedras
+Alfiler|T0|P|Sangre|+5% de daño a enemigos con sangrado
+Cristal prisma|T1|P|Disparo|Los disparos atraviesan 1 enemigo
+Hilo de araña|T1|P|Disparo|Los disparos buscan enemigos con 15% de fuerza
+Aro de acero|T1|P|Disparo|Los disparos regresan tras 3 tiles
+Semilla ramificada|T1|P|Disparo|12% de dividir el disparo en 2
+Lupa|T1|P|Disparo|+1 de alcance, -10% de cadencia
+Pistón|T1|P|Disparo|+25% de cadencia, -10% de daño
+Plomada|T1|P|Disparo|+30% de daño, -10% de cadencia, proyectil más lento
+Cuenta espectral|T1|P|Disparo|Los disparos pasan sobre rocas y fosos
+Aguja de coser|T1|P|Disparo|Disparo doble en abanico, 60% de daño cada uno
+Resorte|T1|P|Disparo|Los disparos rebotan 2 veces
+Polvo de estrellas|T1|P|Disparo|Cada 8 disparos sale uno grande con triple daño
+Tinta negra|T1|P|Disparo|Los disparos dejan un charco que ralentiza 1 s
+Savia viscosa|T1|P|Veneno|El veneno dura +2 s
+Aguijón de avispa|T1|P|Veneno|Cada 4.º impacto suma 2 stacks
+Gota de ácido|T1|P|Veneno|El veneno reduce 10% la armadura del enemigo
+Antorcha corta|T1|P|Fuego|La quemadura dura +20%
+Yesca|T1|P|Fuego|Los enemigos que mueren quemados explotan (3 de daño en área)
+Chispa errante|T1|P|Fuego|+15% de radio de propagación
+Tajo hondo|T1|P|Sangre|El sangrado ignora la armadura
+Sanguijuela|T1|P|Sangre|Curas 1% del daño de sangrado
+Escarcha fina|T1|P|Hielo|Congelar requiere 4 stacks en vez de 5
+Aliento helado|T1|P|Hielo|Los enemigos ralentizados reciben +10% de daño
+Corazón de vidrio|T1|P|Salud|+1 corazón de escudo (no se regenera)
+Cota de malla|T1|P|Defensa|+3 de armadura
+Capa de plumas|T1|P|Defensa|10% de esquivar un golpe
+Anillo espejo|T1|P|Defensa|Refleja el primer proyectil de cada sala
+Amuleto de calma|T1|P|Defensa|+1 s de invulnerabilidad tras recibir daño
+Botiquín de campaña|T1|C|Salud|Cura 2 corazones
+Poción de agilidad|T1|C|Velocidad|+30% de velocidad durante 20 s
+Poción de furia|T1|C|Daño|+50% de daño durante 15 s
+Poción de niebla|T1|C|Defensa|Los enemigos pierden el objetivo 8 s
+Piedra de energía|T1|C|Energía|Restaura 50 de energía
+Bomba de humo|T1|C|Utilidad|Aturde a los enemigos cercanos 3 s
+Bomba común|T1|C|Explosivo|20 de daño en área
+Bomba pegajosa|T1|C|Explosivo|Se adhiere al enemigo y explota a los 2 s
+Llave maestra|T1|C|Utilidad|Abre cualquier puerta o cofre
+Dado de azar|T1|A|Suerte|Recarga 4 salas: reroll de un item del suelo
+Cuerda mágica|T1|A|Utilidad|Recarga 3 salas: vuelves a la entrada de la sala
+Campana de alarma|T1|A|Utilidad|Recarga 2 salas: atrae a los enemigos a un punto 4 s
+Flauta de hueso|T1|A|Invocar|Recarga 3 salas: invoca 1 espectro 10 s
+Frasco de luciérnagas|T1|A|Utilidad|Recarga 2 salas: ilumina y revela trampas
+Escudo de madera|T1|A|Defensa|Recarga 3 salas: bloquea 1 golpe durante 5 s
+Espejo de mano|T1|A|Defensa|Recarga 4 salas: devuelve proyectiles 3 s
+Báculo corto|T1|A|Daño|Recarga 3 salas: onda de 15 de daño
+Polilla fiel|T1|P|Invocar|Familiar que bloquea proyectiles pequeños
+Gusano compañero|T1|P|Invocar|Familiar que dispara con 30% de tu daño
+Luciérnaga guardiana|T1|P|Invocar|Orbita y daña 3 por contacto
+Cría de araña|T1|P|Invocar|Familiar cuyos disparos ralentizan
+Mini fantasma|T1|P|Invocar|Familiar que atraviesa paredes y dispara
+Imán de monedas|T1|P|Oro|Atrae las monedas de toda la sala
+Alcancía|T1|P|Oro|+1 moneda por sala; se rompe si recibes daño
+Cofre mimético|T1|P|Oro|15% de que un cofre sea mímico con mejor botín
+Cupón|T1|P|Oro|-20% en los precios de tienda
+Llave doble|T1|P|Oro|Cada llave recogida cuenta como 2
+Carta del sol|T1|C|Salud|Cura 1 corazón
+Carta de la luna|T1|C|Utilidad|Revela las salas secretas del piso
+Carta del herrero|T1|C|Utilidad|Duplica un item T0 de tu inventario
+Carta de la torre|T1|C|Explosivo|Explosiones alrededor tuyo que no te dañan
+Carta del ladrón|T1|C|Oro|Ganas 15 monedas
+Runa de vínculo|T1|C|Utilidad|Repite el último consumible usado
+Runa de hielo|T1|C|Hielo|Congela a todos los enemigos 3 s
+Runa de fuego|T1|C|Fuego|Quema a todos los enemigos de la sala
+Runa de veneno|T1|C|Veneno|Aplica 3 stacks de veneno a todos
+Runa de sangre|T1|C|Sangre|Aplica sangrado a todos durante 6 s
+Píldora misteriosa|T1|C|Suerte|Efecto aleatorio entre 8, bueno o malo
+Píldora verde|T1|C|Salud|+1 corazón máximo hasta cambiar de piso
+Píldora roja|T1|C|Daño|+1 de daño hasta el siguiente piso
+Píldora azul|T1|C|Velocidad|+0.2 de velocidad hasta el siguiente piso
+Hierba curativa|T1|P|Salud|Medio corazón al entrar a un bioma
+Espina de rosa|T1|P|Sangre|Sangrado +1 s y reflejas 1 de daño por contacto
+Zumo de baya|T1|P|Salud|Más bayas en drops; curan medio corazón
+Mecha lenta|T1|P|Explosivo|Las bombas tardan 1 s más y hacen +30% de daño
+Polvo de oro|T1|P|Oro|Los enemigos congelados sueltan monedas
+Atrapasueños|T1|P|Defensa|Avisa 1 s antes del ataque del jefe
+Brújula|T1|P|Utilidad|Revela el contenido de las salas del mapa
+Lazo de seda|T1|P|Utilidad|El dash atraviesa enemigos pequeños
+Peso muerto|T1|P|Defensa|Inmune a empujes
+Casco de cuero|T1|P|Defensa|-15% de daño de proyectiles
+Guante de boxeo|T1|P|Daño|Los disparos empujan un poco al enemigo
+Pila de relámpago|T1|P|Rayo|5% de soltar un rayo de 5 de daño
+Vara de cobre|T1|P|Rayo|5% de aturdir 0.5 s
+Piel de salamandra|T1|P|Fuego|Inmune a charcos de fuego
+Gota antigua|T1|P|Veneno|Inmune a veneno
+Hoja de arena|T1|P|Disparo|8% de desorientar al enemigo 2 s
+Ojo de gato|T1|P|Utilidad|Ves enemigos invisibles
+Escama de pez|T1|P|Hielo|Inmune a ralentización
+Hoja de roble|T1|P|Veneno|Medio corazón cada 10 stacks de veneno aplicados
+Tambor|T1|P|Disparo|Cada 10 disparos, +50% de cadencia durante 2 s
+Pegamento|T1|P|Disparo|Los disparos que fallan dejan una mina de 3 de daño
+Anillo de plata|T1|P|Suerte|+2 de suerte y 10% más de corazones en drops
+Prisma roto|T2|P|Disparo|Los disparos se dividen en 3 al atravesar un enemigo
+Lente ardiente|T2|P|Fuego|Quieto 2 s carga un rayo de calor continuo
+Haz oscuro|T2|P|Disparo|Rayo fino que atraviesa todo: 2.5× de daño, cadencia ÷3
+Cuchilla giratoria|T2|P|Disparo|Arma cuerpo a cuerpo que también se lanza
+Lágrima gigante|T2|P|Disparo|Disparos enormes: +80% de daño, -40% de cadencia
+Marea|T2|P|Disparo|Disparos lentos que crean olas (30% de daño en área)
+Cargador|T2|P|Disparo|Carga 1 s: 3× de daño y atraviesa
+Estrella fugaz|T2|P|Disparo|El primer disparo de cada sala cae como meteoro de 40
+Tormenta de hojas|T2|P|Disparo|Disparos en espiral a tu alrededor
+Eco|T2|P|Disparo|Cada disparo se repite desde donde estabas hace 1 s (50%)
+Arco largo|T2|P|Disparo|+3 de alcance; el daño crece con la distancia hasta +50%
+Gancho|T2|P|Disparo|Los disparos arrastran al enemigo 1 tile hacia ti
+Espejismo|T2|P|Disparo|Cada 6 disparos aparece un proyectil clon que persigue
+Bumerán de plata|T2|P|Disparo|Regresa y golpea dos veces (el segundo al 150%)
+Colonia de esporas|T2|P|Veneno|Con 5+ stacks el enemigo emite una nube que envenena a otros
+Cola de escorpión|T2|P|Veneno|Máximo de 15 stacks de veneno
+Fermento|T2|P|Veneno|El veneno hace +40% pero ya no refresca su duración
+Madre de plagas|T2|P|Veneno|Al matar a un enemigo envenenado nace una cría que ataca
+Fuelle|T2|P|Fuego|La quemadura se propaga con +50% de radio
+Aceite hirviendo|T2|P|Fuego|Los enemigos quemados dejan fuego en el suelo al morir
+Corazón de magma|T2|P|Fuego|Cada 10 enemigos quemados caídos suelta medio corazón
+Sed carmesí|T2|P|Sangre|Matar con sangrado cura 0.25 corazón (con tope global)
+Tajo en cruz|T2|P|Sangre|El sangrado se aplica también a enemigos cercanos
+Aguja de sutura|T2|P|Sangre|Enemigos sangrando reciben +20% de daño crítico
+Fractura|T2|P|Hielo|Los enemigos congelados explotan en esquirlas al morir
+Invierno eterno|T2|P|Hielo|Zona fría a tu alrededor: ralentiza 25%
+Cristal de nieve|T2|P|Hielo|Los congelados reciben +40% de daño
+Pararrayos|T2|P|Rayo|Cada 10 s cae un rayo sobre el enemigo con más vida
+Cuenta de trueno|T2|P|Rayo|Los rayos encadenan a 2 enemigos más
+Bobina|T2|P|Rayo|Aturdir aplica 2 s de vulnerabilidad (+15% de daño)
+Coraza viva|T2|P|Defensa|Cada sala limpia da 1 de armadura (hasta 5)
+Aura espinosa|T2|P|Defensa|Quien se acerca a 1 tile recibe 5 por segundo
+Halo|T2|P|Defensa|Escudo de 1 golpe que se recarga cada 20 s
+Segunda piel|T2|P|Defensa|-30% de daño de estados
+Campana de cristal|T2|P|Defensa|Tras recibir daño, onda que empuja y aturde 0.5 s
+Manto sombra|T2|P|Defensa|Quieto 2 s, los enemigos te notan menos
+Savia vital|T2|P|Salud|+2 corazones máximos
+Altar menor|T2|A|Salud|Recarga 6 salas: sacrificas 1 corazón por +2 de daño en la sala
+Vampiro menor|T2|P|Salud|Curas 3% del daño (tope de curación global)
+Reserva|T2|P|Salud|Los corazones sobrantes se vuelven escudo
+Pacto|T2|P|Salud|+1 de daño por cada corazón vacío
+Batería de cobre|T2|P|Energía|Regeneración de energía ×1.5
+Tomo de runas|T2|P|Energía|Los especiales cuestan 30% menos
+Sifón|T2|P|Energía|Cada muerte da +5 de energía
+Corazón de cuarzo|T2|P|Energía|+25 de energía máxima y se recupera al limpiar sala
+Cripta pequeña|T2|P|Invocar|Siempre tienes 2 espectros
+Cofre vivo|T2|P|Invocar|Familiar que abre cofres a distancia
+Enjambre|T2|P|Invocar|5 abejas orbitan y hacen 4 de daño por contacto
+Gólem de barro|T2|A|Invocar|Recarga 5 salas: gólem aliado durante 15 s
+Cuervo|T2|P|Invocar|Familiar que roba monedas a los enemigos
+Guardián de huesos|T2|P|Invocar|Bloquea proyectiles grandes
+Detonador|T2|A|Explosivo|Recarga 4 salas: detona todas las bombas colocadas
+Reloj de arena|T2|A|Utilidad|Recarga 6 salas: ralentiza todo 4 s
+Pergamino prohibido|T2|A|Daño|Recarga 5 salas: 50 de daño a todos
+Brasero|T2|A|Fuego|Recarga 4 salas: coloca un fuego fijo 10 s
+Jaula|T2|A|Utilidad|Recarga 5 salas: atrapa a un enemigo 6 s
+Trampa de lobos|T2|A|Utilidad|Recarga 3 salas: trampa que aturde 3 s
+Cuerno de guerra|T2|A|Daño|Recarga 5 salas: +40% de daño tuyo y aliado 8 s
+Capa de humo|T2|A|Defensa|Recarga 4 salas: invisible 4 s
+Ruleta|T2|A|Suerte|Recarga 6 salas: efecto de la tabla de píldoras
+Espejo de reroll|T2|A|Suerte|Recarga 7 salas: cambia todos los items del suelo
+Banco|T2|P|Oro|Al cambiar de bioma ganas 10% de interés (máx. 10)
+Llave esqueleto|T2|P|Oro|20% de que un cofre cerrado se abra solo
+Dado de la fortuna|T2|P|Suerte|La suerte cuenta doble para drops de corazones
+Mapa del tesoro|T2|P|Utilidad|Siempre hay una sala del tesoro por bioma
+Cheque en blanco|T2|P|Oro|Compras 1 item sin monedas; la deuda cuesta 1 corazón
+Fuego sagrado|T2|P|Sagrado|Los disparos que queman también curan a aliados
+Cáliz de luz|T2|P|Sagrado|+25% de daño a no-muertos y demonios
+Pluma de ángel|T2|P|Sagrado|El primer corazón perdido de cada piso se restituye
+Lágrima sagrada|T2|P|Sagrado|Cada 15 aciertos ganas un corazón de escudo temporal
+Ojo del vacío|T2|P|Oscuro|Ejecuta enemigos comunes bajo 15% de vida
+Susurro|T2|P|Oscuro|Los enemigos muertos dejan un fantasma que ataca 3 s
+Manto de sombras|T2|P|Oscuro|Eres inmune al daño de tus propias nubes
+Pacto con el vacío|T2|P|Oscuro|+30% de daño, -1 corazón máximo
+Brisa constante|T2|P|Viento|Cada 5 s, una ráfaga empuja proyectiles enemigos
+Vela rasgada|T2|P|Viento|El dash deja una estela que daña 8 por segundo
+Remolino|T2|P|Viento|Al hacer dash atraes enemigos al centro
+Pluma de águila|T2|P|Viento|+15% de velocidad y +1 carga de dash
+Colmena|T2|P|Veneno|Las abejas familiares aplican veneno
+Resonancia|T2|P|Utilidad|Con 3 estados distintos aplicados, +10% de daño 5 s
+Corona de espinas|T3|P|Defensa|Reflejas el 100% del daño por contacto
+Nueve vidas|T3|P|Salud|Revives hasta 3 veces con 1 corazón
+Fénix|T3|P|Fuego|Al morir revives con toda la vida y quemas la sala (1 vez)
+Sol negro|T3|P|Oscuro|Orbe oscuro que te sigue y daña 20 por segundo
+Ojo del dios|T3|P|Disparo|Haz continuo de luz que sigue tu puntería
+Tecnología|T3|P|Rayo|Disparos láser cortos que atraviesan todo
+Mazo del jefe|T3|P|Daño|+100% de daño a jefes, -20% a comunes
+Tomo del infinito|T3|P|Energía|Energía infinita 10 s tras matar a un élite
+Bestiario|T3|P|Invocar|Cada élite vencido se une como aliado (hasta 3)
+Cámara de espejos|T3|P|Disparo|Cada disparo sale 4 veces en direcciones opuestas
+Gran bombardero|T3|P|Explosivo|Caen bombas solas sobre enemigos cada 4 s
+Midas|T3|P|Oro|Los enemigos congelados se vuelven monedas al morir (×3)
+Hidra|T3|P|Veneno|Al matar con 5+ stacks nacen 2 nubes que crecen
+Magma vivo|T3|P|Fuego|Dejas un rastro de fuego al moverte
+Glaciar|T3|P|Hielo|Los congelados no se descongelan en 3 s y reciben +50%
+Corazón de sangre|T3|P|Sangre|Pierdes la mitad de la vida máxima por +100% de daño
+Lluvia roja|T3|P|Sangre|El sangrado se propaga y su tope se triplica
+Domo|T3|A|Defensa|Recarga 8 salas: cúpula inmune 6 s que deja salir disparos
+Péndulo del tiempo|T3|A|Utilidad|Recarga 10 salas: rebobinas 5 s tu posición y vida
+Libro de plagas|T3|A|Veneno|Recarga 7 salas: 10 stacks de veneno a todos
+Libro de llamas|T3|A|Fuego|Recarga 7 salas: quema y propaga por toda la sala
+Libro de escarcha|T3|A|Hielo|Recarga 7 salas: congela todo 5 s
+Libro de sombras|T3|A|Oscuro|Recarga 8 salas: invoca 5 sombras 10 s
+Fuente de vida|T3|A|Salud|Recarga 8 salas: cura toda la vida
+Altar mayor|T3|A|Oscuro|Recarga 10 salas: sacrificas 3 corazones y eliges 1 de 3 items T2
+Lámpara del genio|T3|A|Suerte|Recarga 10 salas: un item T2 aleatorio
+Trono vacío|T3|P|Daño|+100% de daño, -50% de cadencia
+Arma ancestral|T3|P|Daño|Cada piso ganas un estado al azar en tus disparos
+Anillo de infinitos|T3|P|Disparo|Rebotan sin fin pero pierden 10% de daño por rebote
+Cetro de tormenta|T3|P|Rayo|Rayo constante al enemigo más cercano (10 por segundo)
+Bruja del bosque|T3|P|Invocar|Familiar que lanza estados al azar
+Segundo corazón|T3|P|Salud|Segunda barra de vida que se llena con monedas
+Código fuente|T3|P|Utilidad|Dos pasivas T1 al azar activas en cada sala
+Lente de rayos X|T3|P|Utilidad|Ves a través de paredes y la vida de los enemigos
+Mochila infinita|T3|P|Utilidad|Llevas 4 consumibles y 2 activos
+Dado del caos|T3|A|Suerte|Recarga 6 salas: reroll de todos tus pasivos T0 y T1
+Estandarte|T3|P|Invocar|Los aliados heredan tus pasivas de estados
+Segador|T3|P|Oscuro|Cada 50 muertes, +1 de daño permanente en la partida
+Sombra del sol|T3|P|Sagrado|Inmune al daño de contacto de no-muertos y demonios
+Elegido|T3|P|Sagrado|Una vez por piso, un golpe mortal te deja con 1 corazón`.split("\n").map(l=>l.split("|"));
+function initBanco(){
+ const q=document.getElementById("bq"),t=document.getElementById("bt"),g=document.getElementById("bg"),o=document.getElementById("bo"),n=document.getElementById("bn");
+ const tags=[...new Set(BI.map(r=>r[3]))].sort();
+ g.innerHTML='<option value="">Todas las etiquetas</option>'+tags.map(x=>"<option>"+x+"</option>").join("");
+ const TP={P:"Pasivo",A:"Activo",C:"Consumible"};
+ function draw(){
+  const s=q.value.toLowerCase();
+  const rows=BI.filter(r=>(!t.value||r[1]===t.value)&&(!g.value||r[3]===g.value)&&(!s||(r[0]+" "+r[4]).toLowerCase().includes(s)));
+  n.textContent=rows.length+" de "+BI.length+" items";
+  o.innerHTML='<div class="scroll"><table><tr><th>Item</th><th>Rareza</th><th>Tipo</th><th>Etiqueta</th><th>Efecto</th></tr>'+rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+TP[r[2]]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td></tr>").join("")+"</table></div>";
+ }
+ [q,t,g].forEach(e=>e.oninput=draw); draw();
+}
+
+function show(){
+  let h=location.hash.slice(1); if(!S[h]) h="clases";
+  main.innerHTML=`<section class="on">${S[h]}</section>`;
+  if(h==="banco") initBanco();
+  nav.querySelectorAll("a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===h?"true":"false"));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show); show();
+document.getElementById("theme").onclick=()=>{
+  const r=document.documentElement, dark=getComputedStyle(r).colorScheme==="dark";
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+</script>
+</body>
+</html>
